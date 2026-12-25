@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "DarkMe",
+  "description": "Read on pure black or soft dark backgrounds. Switch images and videos to grayscale separately and choose sites to exclude.",
+  "author": "kushaneranga",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DarkMe – Dark mode settings"
+  },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "all_frames": true,
+    "match_about_blank": true,
+    "run_at": "document_start",
+    "js": ["content.js"]
+  }]
+}

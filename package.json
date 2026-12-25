@@ -1,0 +1,36 @@
+{
+  "name": "darkme",
+  "author": "kushaneranga",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:live": "npm run build && node tests/live.mjs",
+    "test:video": "npm run build && node tests/live-video.mjs",
+    "test:players": "npm run build && node tests/live-players.mjs",
+    "package": "npm run build -- --package",
+    "build:chromium": "npm run build -- chromium",
+    "build:firefox": "npm run build -- firefox",
+    "build:safari": "npm run build -- safari",
+    "test:chromium": "npm run build:chromium && node --test tests/*.test.mjs",
+    "test:firefox": "npm run build:firefox && node tests/firefox.mjs",
+    "test:safari": "npm run build:safari && node tests/safari.mjs",
+    "test:all": "npm test && node tests/firefox.mjs && node tests/safari.mjs"
+  },
+  "dependencies": {
+    "darkreader": "4.9.135"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "html-minifier-terser": "7.2.0",
+    "playwright-core": "1.66.1",
+    "sharp": "0.35.6",
+    "svgo": "4.1.0",
+    "typescript": "5.9.3"
+  }
+}
